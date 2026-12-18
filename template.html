@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大技デッキ タップ選択版</title>
+<meta name="claude:search" content="カードバトルのゲーム試作。場のカードを選んで敵やストック欄をタップして使うタップ選択版。敵を押したまま動かして離した敵を攻撃対象にする。デッキ構築ローグライク風。">
+<style>
+@@CSS@@
+</style></head><body>
+<div id="app"></div><div id="ch"></div>
+<button id="stBtn" onclick="stOpen()" style="position:fixed;top:calc(6px + env(safe-area-inset-top,0px));right:calc(max(0px,(100vw - 480px)/2) + 6px);z-index:9;padding:4px 10px;font-weight:700">状況</button>
+<div id="stPanel" style="display:none;position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto"></div>
+<div id="cdPanel" style="display:none;position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto"></div>
+<script>
+@@JS@@
+</script></body></html>
+

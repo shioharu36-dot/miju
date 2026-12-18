@@ -1,0 +1,4 @@
+/* レアプールRPOOL・レア率RAREは src/data/2_card/23_reward_pool.js、別の3択R2は 4_system/44_reward_extra.js */
+const rewSets=rare=>{const a=rare?RPOOL:[...new Set(PARTY.flatMap(o=>Object.keys(T).filter(id=>T[id].k!='big'&&T[id].ops&&!isLab(T[id],'レア')&&appear(id,o))))].map(id=>({id,n:V(1)}));return a.filter(s=>PARTY.some(o=>appear(s.id,o)))};
+const rareP=rt=>Math.min(val(RARE.max),val(RARE.base)+val(RARE.inc)*(CRS.miss||0))*rt;
+const mkRew=(n,rt)=>{const out=[],p=rareP(rt);let any=0;G.rp=p;for(let t=0;out.length<n&&t<60;t++){const rare=rand()<p,a=rewSets(rare).filter(s=>!out.some(r=>r.id==s.id&&r.n==val(s.n)));if(!a.length)continue;const s=a[rand()*a.length|0],os=PARTY.filter(o=>appear(s.id,o)),o=os[rand()*os.length|0];out.push({id:s.id,n:val(s.n),o,rare});if(rare)any=1}CRS.miss=any?0:(CRS.miss||0)+1;return out.map(r=>({...r,c:mk(r.id,r.o)}))};

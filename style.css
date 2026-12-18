@@ -1,0 +1,46 @@
+:root{--bg:#fbfaf7;--fg:#1c1c1c;--bd:#9a9a9a;--pn:#eeece6;--big:#f3c79f;--sm:#c6dcf2;--up:#cfe9bf;--df:#dccdee;--jk:#d6d6d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1b1d;--fg:#ececec;--bd:#666;--pn:#2a2c2f;--big:#7b4b28;--sm:#2b4a6c;--up:#335a2a;--df:#4c3a68;--jk:#47484b}}
+:root[data-theme="dark"]{--bg:#1a1b1d;--fg:#ececec;--bd:#666;--pn:#2a2c2f;--big:#7b4b28;--sm:#2b4a6c;--up:#335a2a;--df:#4c3a68;--jk:#47484b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+#app{padding-top:30px}
+body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.35 system-ui,-apple-system,sans-serif;max-width:480px;margin:0 auto;padding:6px}
+button{font:inherit;color:inherit;border:1px solid var(--bd);background:var(--pn);border-radius:6px;padding:5px}
+.hd{display:flex;flex-wrap:wrap;gap:4px 10px;padding:4px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:3px 0}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:3px 0}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:6px 0}
+.p{border:1px solid var(--bd);border-radius:6px;padding:5px;background:var(--pn);min-height:44px;text-align:left}
+.dead{opacity:.35}
+.c{font-size:10px;min-height:54px;padding:3px;border:1px solid var(--bd);border-radius:5px;text-align:center;overflow:hidden;line-height:1.25}
+.c.e{border-style:dashed;background:none}
+.c:disabled{opacity:.55}
+.c.bt{border:2px solid var(--fg)}
+.big{background:var(--big)}.sm{background:var(--sm)}.up{background:var(--up)}.df{background:var(--df)}.jk{background:var(--jk)}
+.lg{min-height:18px;opacity:.8}
+.end{width:100%;padding:9px;font-weight:700;margin-top:4px}
+#ch{position:sticky;bottom:0;background:var(--pn);border-top:2px solid var(--fg);padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#ch:empty{display:none}#ch div{width:100%;font-weight:700}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:28px;gap:14px}
+details{margin-top:6px;font-size:11px}
+.bk{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:8px;background:var(--bg);padding:4px 0;margin-bottom:4px}   /* 左上に常時表示する戻るバー */
+.bk b{font-size:15px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.gr{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:6px 0}   /* 一覧の5列マス */
+.sq{aspect-ratio:1/1;min-width:0;padding:3px;font-size:10px;line-height:1.25;text-align:center;overflow:hidden;word-break:break-all;border:1px solid var(--bd);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:inherit}
+
+/* タップ選択版 */
+.c{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.c.dis{opacity:.55}
+.c.sel{outline:3px solid #ffd400;box-shadow:0 0 12px 4px #ffd400;position:relative;z-index:2}
+.tg,.cand{outline:3px solid #2f8cff!important;box-shadow:0 0 12px 4px #2f8cff;position:relative;z-index:2}
+[data-en]{user-select:none;-webkit-user-select:none}
+body.tgm [data-en]{touch-action:none}
+#tpBar{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:64px;z-index:25;background:#2f8cff;color:#fff;font-weight:700;padding:6px 10px;border-radius:8px;font-size:13px}
+#tpPeek{position:fixed;left:50%;bottom:-70px;transform:translateX(-50%);width:190px;height:130px;z-index:24;background:var(--pn);border:2px solid #2f8cff;border-radius:10px;padding:6px;font-size:12px;text-align:center;box-shadow:0 0 12px #2f8cff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ovbk{position:fixed;inset:0;z-index:26;background:rgba(0,0,0,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;padding:12px}
+.ocard{background:var(--pn);color:var(--fg);border:3px solid var(--fg);border-radius:10px;padding:10px;width:44vw;max-width:210px;min-height:150px;text-align:center;font-size:13px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ovbk>.ocard{width:70vw;max-width:300px;font-size:15px}
+.ocard.off{opacity:.4}
+.orow{display:flex;gap:10px}
+.otx{font-weight:700;text-align:center}
+.ovbk button{font-size:16px;padding:8px 16px}

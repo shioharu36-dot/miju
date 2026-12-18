@@ -1,0 +1,16 @@
+const uiDeck=()=>{const d=deckCards();return '<div>合計 '+d.length+'枚'+(inBt()?'(山札 '+Z.deck.length+' / 捨て札 '+Z.disc.length+')':'')+' <span class="lg">カード名をタップで詳細</span></div>'+PARTY.map(o=>{const m={};d.filter(c=>c.o===o).forEach(c=>{(m[c.n]=m[c.n]||{c,n:0}).n++});
+  return '<div style="'+BOXS+'"><b>'+CH[o].n+'</b><br>'+(Object.values(m).map(x=>'<button style="margin:2px;padding:4px 8px" onclick="cdOpen('+cdReg(x.c)+')">'+x.c.n+'×'+x.n+'</button>').join('')||'なし')+'</div>'}).join('')};
+const uiSkills=()=>{let h='<h4 style="margin:8px 0 2px">必殺技</h4>';
+ (TUT?[]:PARTY).forEach(o=>{const id=SP[o];if(!id)return;const s=RUN.sp[o],c=mk(id,o),m=val(c.mul[Math.max(s.lv,1)-1])*frM('sp');c.pw=[V(rd(val(c.base)*m))];if(c.healB)c.hl=val(c.healB)*m;
+  h+='<div style="'+BOXS+'"><b>'+c.n+'</b>('+CH[o].n+') <span class="lg">'+(s.lv?'Lv'+s.lv:'Lv0(表示はLv1の値)')+' pt '+s.pt+'</span><br>'+withP(()=>fx(c))+'</div>'});
+ h+='<h4 style="margin:8px 0 2px">カード</h4>';const seen={},D=deckCards();
+ D.forEach(c=>{if(c.o==null)return;const k=c.o+':'+c.id;if(seen[k])return;seen[k]=1;const n=D.filter(x=>x.o===c.o&&x.id==c.id).length;h+='<div style="'+BOXS+'">'+cdHtml(c,false)+'<div style="margin-top:4px"><span class="lg">デッキに'+n+'枚</span> <button style="padding:3px 10px" onclick="cdOpen('+cdReg(c)+')">詳細</button></div></div>'});
+ return h};
+let STAB=0;const STABS=['状態','持ち物','デッキ','技・カード説明'];
+const stHtml=()=>{CDL.length=0;const h4=t=>'<h4 style="margin:10px 0 2px">'+t+'</h4>';
+ const body=STAB==0?h4('パーティ')+uiHp()+uiParty()+h4('バフ・デバフ')+uiBuff():STAB==1?h4('持ち物')+uiRes()+h4('果実')+uiFr()+h4('ナチュリファクト')+uiNR():STAB==2?h4('カードデッキ')+uiDeck():uiSkills();
+ return '<div style="max-width:480px;margin:0 auto;padding:0 8px calc(24px + env(safe-area-inset-bottom,0px))"><div style="position:sticky;top:0;background:var(--bg);padding:calc(6px + env(safe-area-inset-top,0px)) 0 6px;display:flex;gap:4px;z-index:2">'+STABS.map((t,i)=>'<button class="p" style="flex:1;padding:6px 2px;'+(i==STAB?'font-weight:700;border:2px solid var(--fg)':'')+'" onclick="stGo('+i+')">'+t+'</button>').join('')+'<button style="padding:6px 12px" onclick="stClose()">✕</button></div>'+body+'</div>'};
+const stRender=()=>{document.getElementById('stPanel').innerHTML=stHtml()};
+const stOpen=()=>{document.getElementById('stPanel').style.display='block';stRender()};
+const stGo=i=>{STAB=i;stRender()};
+const stClose=()=>{document.getElementById('stPanel').style.display='none'};
